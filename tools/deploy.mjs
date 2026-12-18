@@ -17,6 +17,7 @@ import { STSClient, GetCallerIdentityCommand } from "@aws-sdk/client-sts";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { createHash } from "node:crypto";
+import { games } from "../src/games.mjs";
 import { prepareObject, publicationOrder } from "./delivery-plan.mjs";
 
 const REPOSITORY = "jthingelstad/playdate.thingelstad.xyz";
@@ -139,6 +140,12 @@ const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
 for (const [route, file] of [
   ["/", "index.html"],
   ["/throwing-wood/", "throwing-wood/index.html"],
+  ...games
+    .filter((game) => game.build)
+    .map(({ build }) => {
+      const route = new URL(build.url).pathname;
+      return [route, route.slice(1)];
+    }),
   ["/style.css", "style.css"],
   ["/revision.json", "revision.json"],
 ]) {

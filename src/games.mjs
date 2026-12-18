@@ -18,17 +18,19 @@ export const games = [
       src: "/throwing-wood/card.png",
       width: 350,
       height: 155,
-      alt: "KUBB in cut wood letters, the last B knocked over by a baton, above THROWING WOOD.",
+      alt: "The crowned king and two kubbs flank the Throwing Wood logo.",
     },
     record: "https://thingelstad.xyz/things/kubb-throwing-wood/",
     // A test build for friends to sideload: not a release. Built with
-    // `make release` in the game's repository and uploaded to files.thingelstad.com.
+    // `make release` in the game's repository and published with the site under downloads/.
     build: {
-      version: "1.7.1",
-      date: "2026-12-06",
-      url: "https://files.thingelstad.com/playdate/throwing-wood/ThrowingWood-1.7.1.pdx.zip",
-      file: "ThrowingWood-1.7.1.pdx.zip",
-      size: "837 KB",
+      version: "3.2.0",
+      date: "2026-12-17",
+      url: "https://playdate.thingelstad.xyz/throwing-wood/downloads/ThrowingWood-3.2.0.pdx.zip",
+      file: "ThrowingWood-3.2.0.pdx.zip",
+      size: "999 KB",
+      sha256:
+        "f463aca08e6f4d1ae7619385b47eefe96e710a8cd65cd1f42a572a2b3f482792",
     },
   },
 ];

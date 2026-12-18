@@ -34,52 +34,49 @@ function device({ src, alt, caption }) {
 
 // The gameplay reel: 800 x 480 H.264 with no sound, its first frame as the
 // poster, and a 400 x 240 two-colour GIF for browsers without video.
-const REEL = "/throwing-wood/reel/throwing-wood-0.9.5";
+const REEL = "/throwing-wood/reel/throwing-wood-3.2.0";
 
 const SCREENS = [
   {
     file: "title",
-    alt: "The title screen: KUBB in cut wood letters, THROWING WOOD, and a menu of PASS + PLAY and PRACTICE.",
+    alt: "The crowned king and two kubbs flank the Throwing Wood logo above four menu options.",
     caption:
-      "The title on November 13, when the menu offered pass and play, and practice.",
+      "Play against the Playdate, pass it around, practice or pick your players.",
   },
   {
     file: "wind-up",
-    alt: "Five kubbs on the far baseline, a swing dial at the bottom, and the prompt: crank back past the bottom.",
-    caption:
-      "Aiming from the baseline, with the five kubbs on the far side and the dial waiting for the crank.",
+    alt: "Aiming at the middle kubb with the prompt PRESS ON THE MARK beside the timing bar.",
+    caption: "Press again when the bar crosses the solid mark.",
   },
   {
     file: "flight",
-    alt: "A baton in the air over the pitch, with the far baseline and its kubbs behind it.",
-    caption:
-      "A baton in flight. The camera leaves the thrower and follows it in.",
+    alt: "A baton turns in the air on its way to the far baseline.",
+    caption: "The camera follows the baton across the pitch.",
   },
   {
     file: "hit",
-    alt: "A baton striking a kubb, which has started to tip, with its shadow on the ground.",
-    caption: "The hit. The game slows down around it so it can be watched.",
+    alt: "A burst reading TOK! marks the instant a baton hits a kubb.",
+    caption: "The game slows down at the moment of impact.",
   },
   {
-    file: "three-kubbs",
-    alt: "A low baton into three kubbs standing close together.",
-    caption:
-      "A low baton into three kubbs standing together. What falls is worked out by the physics.",
+    file: "result",
+    alt: "One kubb down. The throw reads POWER ON, ON TIME, STEADY and STRAIGHT.",
+    caption: "Check your power and release timing after each throw.",
   },
   {
     file: "drill",
-    alt: "A landing marker out on the pitch, the swing dial with its arm wound back into a band, and the prompt: in the band, flick.",
-    caption: "Throwing a kubb back across the pitch at a landing marker.",
+    alt: "A kubb in the air with a target circle beyond the king.",
+    caption: "Throw a fallen kubb back into play.",
   },
   {
     file: "hand-off",
-    alt: "A black card: pass the Playdate to Team A, what Team B just took, and what Team A throws next, beside a small map of the pitch.",
-    caption: "The card between turns, when the Playdate changes hands.",
+    alt: "Team B takes the Playdate to throw two kubbs followed by four batons.",
+    caption: "The handoff shows what fell and what to throw next.",
   },
   {
     file: "winner",
-    alt: "A black card: Team A wins, toppled the king, five turns, baton hit rate, with a burst around a broken king.",
-    caption: "The end of a match the game played against itself as a test.",
+    alt: "Team B wins by toppling the king in eight turns with a 71% baton hit rate.",
+    caption: "The game saves the score sheet. Press A for a rematch.",
   },
 ];
 
@@ -132,7 +129,7 @@ function home({ tinylytics }) {
       <p class="lede">Games Jamie Thingelstad is making for the Playdate, the small handheld with a black-and-white screen and a crank on its side.</p>
       <p><a class="button button--paper" href="#featured-title">See the game${ARROW_DOWN}</a></p>
     </div>
-    ${device({ src: "/throwing-wood/title.png", alt: "The title screen of Kubb: Throwing Wood: KUBB in cut wood letters, its last B knocked over by a baton, above THROWING WOOD.", caption: "The title screen. Hover to invert." })}
+    ${device({ src: "/throwing-wood/title.png", alt: "The crowned king and two kubbs flank the Throwing Wood logo above four menu options.", caption: "The title screen. Hover to invert." })}
   </div>
 </section>
 <div class="strip" aria-hidden="true"></div>
@@ -151,7 +148,7 @@ function home({ tinylytics }) {
 <section class="frame facts" aria-label="About the Playdate games">
   <div class="facts__grid">
     <div class="fact"><h3 class="label">The screen</h3><p>400 by 240 pixels, one bit. Everything on it is black or white; grey is a checker.</p></div>
-    <div class="fact"><h3 class="label">The crank</h3><p>Throwing Wood uses it as the throwing arm: pull back for power, and where you stop sets the arc.</p></div>
+    <div class="fact"><h3 class="label">The crank</h3><p>Wind the crank for power. Press to start the swing, then press again on the mark to throw.</p></div>
     <div class="fact"><h3 class="label">The build</h3><p>Lua and the Playdate SDK. Jamie plays each build on his own Playdate.</p></div>
   </div>
 </section>
@@ -180,7 +177,7 @@ function throwingWood({ tinylytics }) {
   const body = `<article class="game">
 <section class="hero hero--game">
   <div class="hero__inner frame">
-    ${device({ src: "/throwing-wood/title.png", alt: "The title screen: KUBB in cut wood letters, its last B knocked over by a baton, above THROWING WOOD." })}
+    ${device({ src: "/throwing-wood/title.png", alt: "The crowned king and two kubbs flank the Throwing Wood logo above four menu options." })}
     <div class="game__intro">
       <p class="label kicker">${esc(game.status)}</p>
       <h1 class="display">${esc(game.title).replace(": ", ":<br>")}</h1>
@@ -193,10 +190,10 @@ function throwingWood({ tinylytics }) {
 <section class="frame reel" aria-labelledby="play">
   <h2 class="display" id="play">See it play</h2>
   <figure class="shot shot--screen">
-    <div class="shot__screen"><video src="${REEL}.mp4" poster="${REEL}-poster.png" width="800" height="480" autoplay muted loop playsinline controls preload="metadata" aria-label="Kubb: Throwing Wood in play, 26 seconds with no sound.">
-      <img src="${REEL}.gif" alt="Kubb: Throwing Wood in play, a 26-second reel." width="800" height="480">
+    <div class="shot__screen"><video src="${REEL}.mp4" poster="${REEL}-poster.png" width="800" height="480" autoplay muted loop playsinline controls preload="metadata" aria-label="Kubb: Throwing Wood in play, 21 seconds with no sound.">
+      <img src="${REEL}.gif" alt="Kubb: Throwing Wood in play, a 21-second reel." width="800" height="480">
     </video></div>
-    <figcaption><span class="tag">Simulator capture</span> Test build ${esc(game.build.version)} in the Playdate Simulator: the title, the first HOW TO PLAY card, the hand-off to the next team, a first baton, two field kubbs down with one baton, a kubb thrown in with a little spin, a shot at the king and the winner card. 26 seconds, no sound.</figcaption>
+    <figcaption><span class="tag">Simulator capture</span> Test build ${esc(game.build.version)} in the Playdate Simulator. Team A takes the Playdate, throws two batons and passes it to Team B. 21 seconds, no sound.</figcaption>
   </figure>
   <p><a class="button" href="#try">Try the test build${ARROW_DOWN}</a></p>
 </section>
@@ -206,7 +203,7 @@ function throwingWood({ tinylytics }) {
   <h2 class="display" id="what">What it is</h2>
   <p>Kubb is a lawn game played with wooden blocks. Each side throws batons at the other side’s kubbs, the kubbs knocked down are tossed back into play, and the side that clears every kubb and then topples the king wins.</p>
   <p>Throwing Wood plays it on the Playdate’s 400 by 240 pixel black-and-white screen. The pitch is five meters by eight, drawn from behind the thrower. Batons, kubbs and the king are solid bodies in a physics simulation at their real sizes, so what falls is worked out, not chosen: a baton can tumble, skid, glance off a stake or knock one kubb into the next. A baton thrown side-on spins like a helicopter, and it does not count.</p>
-  <p>A match is two teams passing one Playdate, played to the U.S. National Kubb Championship rules with a 2-4-6 opening. Each finished match is written as a game file in <a href="${ref("https://thingelstad.xyz/things/planet-kubb-score/", "game")}">Planet Kubb Notation</a>.</p>
+  <p>Play offline against the computer or pass one Playdate between two teams. Matches follow the U.S. National Kubb Championship rules with a 2-4-6 opening. Each finished match is written as a game file in <a href="${ref("https://thingelstad.xyz/things/planet-kubb-score/", "game")}">Planet Kubb Notation</a>.</p>
   <p>No Playdate? The same game plays in a browser at <a href="${ref("https://throwingwood.com/", "game")}">throwingwood.com</a>. It runs this game’s own rules and physics, in color, with the same timed throw on a touch screen, and friends can join one pitch from their own browsers by opening a link.</p>
 </section>
 
@@ -219,7 +216,7 @@ function throwingWood({ tinylytics }) {
       <div>
         <h3 class="label"><span class="swatch swatch--now" aria-hidden="true"></span>Playable now</h3>
         <ul>
-          <li>Against the Playdate: a whole match against the computer, which throws the way you do. You watch its throws from the side, like a match on TV.</li>
+          <li>Play against the computer at Beginner, Club or Pro. Watch its throws from the side.</li>
           <li>Pass and play: a whole match for two teams of one to six, passing one Playdate.</li>
           <li>Saved players, each with their own history and their own throw level: EASY, STANDARD or HARD.</li>
           <li>HOW TO PLAY and HOW TO THROW: the rules of Kubb on six short cards, then the throw walked through on the practice pitch.</li>
@@ -243,7 +240,7 @@ function throwingWood({ tinylytics }) {
 
 <section class="frame prose" aria-labelledby="crank">
   <h2 class="display" id="crank">Throwing with the crank</h2>
-  <p>The crank is the throwing arm, and the throw is all timing. Turn the crank back to wind the arm: the further back, the further the throw, and the arm stays where you leave it. Press the d-pad (or <kbd class="key">A</kbd> or <kbd class="key">B</kbd>) to start the swing, then press again as it crosses the solid mark to let go. The bar at the right edge shows how far to wind and where the mark is. Too early or too late and nothing is thrown, and the game says which. EASY, STANDARD and HARD change only how wide the marks are.</p>
+  <p>The crank is the throwing arm, and the throw is all timing. Turn the crank back to wind the arm: the further back, the further the throw, and the arm stays where you leave it. Press the d-pad (or <kbd class="key">A</kbd> or <kbd class="key">B</kbd>) to start the swing, then press again as it crosses the solid mark to let go. The bar at the right edge shows how far to wind and where the mark is. An early release flies low and a late one flies high. If you miss the timing window, try again. EASY slows the swing. HARD narrows the mark.</p>
   <p>You can just point and throw: the target circle starts on a kubb, you stand behind it, the arc is chosen for you, and you only wind and time the swing. The view is first person; while <kbd class="key">B</kbd> is held it swings out over your shoulder. A drilled kubb can be given spin, which rolls it sideways once it lands.</p>
   <p>The game teaches it too. In PRACTICE, HOW TO PLAY covers the rules of Kubb on six short cards, and HOW TO THROW walks through the throw on the practice pitch with the real crank and buttons.</p>
   <table class="controls">
@@ -262,58 +259,15 @@ function throwingWood({ tinylytics }) {
 
 <section class="frame prose" aria-labelledby="try">
   <h2 class="display" id="try">Try the test build</h2>
-  <p>Version ${esc(game.build.version)}, built ${longDate(game.build.date)}, for friends to try. It is still a test build: things may change, and some may break.</p>
-  <p>New in 1.7.1, for anyone coming from 1.1.1:</p>
+  <p>Version ${esc(game.build.version)} was built on ${longDate(game.build.date)}. This test build may still change or break.</p>
+  <h3>New in ${esc(game.build.version)}</h3>
   <ul>
-    <li>A new throw, the timed throw, the same one the browser and iPhone versions use: wind the crank back for distance, press to start the swing, and press again on the mark. HOW TO THROW walks it through.</li>
-    <li>Against the Playdate, its throws are seen from the side, like a match on TV, and no card waits for <kbd class="key">A</kbd> in play: whose turn it is shows in the flag.</li>
-    <li>The computer's batons rarely spin flat like a helicopter, and its throw to go aims short of the king, so it rarely knocks it over.</li>
-    <li>One pitch: grass. Sand and snow are gone from the Playdate.</li>
-    <li>Busy throws settle a little sooner.</li>
+    <li>The new Throwing Wood logo puts the crowned king and two kubbs on the title screen and launcher.</li>
+    <li>Easy slows the forward swing. Look for POWER ON when you wind the crank the right distance and ON TIME when you release on the mark.</li>
+    <li>In pass and play, the handoff shows who throws next and how many throws they have. You can also see how many are left when you resume a match.</li>
+    <li>When kubbs land close together, the Playdate keeps responding while it looks for room to stand them up.</li>
   </ul>
-  <p>A match saved by 1.1.1 will not resume in this build; players, histories, games and settings stay.</p>
-  <p>New in 1.1.1: when the Playdate throws, the view from your end keeps the king, the thrower and the target circle on the screen, and when it raises its kubbs you watch from close by.</p>
-  <p>New in 1.1.0:</p>
-  <ul>
-    <li>THROW TO GO: before the first turn, each side throws one baton at the king. The side whose baton ends up closest to the king, without knocking it over, throws first. It is on unless you turn it off.</li>
-    <li>Each person throws on EASY, STANDARD or HARD, set on TEAMS. The level is how wide the bars on the clock are, and nothing else. There are no hidden misses: what you do with the crank is what the baton does.</li>
-    <li>Against the Playdate, the screen stays on your side. Its throws come toward you. Press <kbd class="key">B</kbd> to run its turn at 1X, 2X or 4X, or <kbd class="key">A</kbd> to skip it. The throws are the same either way.</li>
-    <li>Raise kubbs in any order, from one view of the whole group. <kbd class="key">B</kbd> picks the next kubb, left and right pick the end, the crank tips it, and <kbd class="key">A</kbd> stands it up. Auto raise is in the System Menu now.</li>
-  </ul>
-  <p>New in 1.0.0: the 1.0 game, on version 1.0 of the Kubb Engine, the rules and physics it shares with the browser version.</p>
-  <p>New in 0.9.7, for anyone coming from 0.9.6:</p>
-  <ul>
-    <li>Club and Pro throwers aim for a half turn of the baton. Long baseline throws vary more, and beginners have more turnover.</li>
-    <li>The computer adds spin to its drilled kubbs at Club and Pro.</li>
-    <li>A sliding baton can move a fallen kubb and push it into another piece. On the practice pitch, six batons stay in play until you pick one up for the next throw.</li>
-  </ul>
-  <p>New since 0.9.5, mostly the physics, checked against real Kubb on video and a reference physics engine:</p>
-  <ul>
-    <li>A clean baton aimed at a kubb goes through it at half its height, instead of landing short and hopping over it.</li>
-    <li>Throws come down where they are aimed, through air that slows them.</li>
-    <li>Nerves: even a clean swing can drift a little left or right, more on a long throw. The verdicts after a throw now say PULLED LEFT, STRAIGHT or PULLED RIGHT.</li>
-    <li>Drilled kubbs turn in the air and run on from where they land, as real ones do, and the target circle allows for it.</li>
-    <li>VS PLAYDATE drills tighter groups, running later kubbs into the ones already down, and throws down the line of a group.</li>
-    <li>A row of touching kubbs can fall as a row from one baton, and pieces come to rest instead of twitching.</li>
-    <li>The game files note where each kubb stood on the pitch, in the new optional positions of Planet Kubb Notation.</li>
-    <li>The version is shown small on the title screen.</li>
-  </ul>
-  <p>New in 0.9.5, for anyone coming from 0.9.0:</p>
-  <ul>
-    <li>HOW TO PLAY: the rules of Kubb on six short cards, for anyone who has never played, leading into HOW TO THROW.</li>
-    <li>HOW TO THROW is back, rewritten for the clock throw: a walkthrough on the practice pitch with the real crank and dial. PRACTICE starts on it until you have seen it.</li>
-    <li>Batons hit more like wood: one no longer slips over the top of a kubb, bounces less off it, and keeps its spin on the ground.</li>
-    <li>Plainer words on screen, result flags that say what happened (KING TOO EARLY: GAME OVER, OUT: THROW AGAIN), and menus and cards that fit long names.</li>
-  </ul>
-  <p>New in 0.9.0, for anyone coming from 0.2.0:</p>
-  <ul>
-    <li>A new throw: the crank read as a clock. Pull back for power; where you stop sets the arc. The d-pad moves a target circle, <kbd class="key">A</kbd> with the d-pad walks, and <kbd class="key">B</kbd> plans the arc and the tilt or spin. A first-person view swings out over the shoulder while <kbd class="key">B</kbd> is held, and drilled kubbs take spin.</li>
-    <li>VS PLAYDATE throws the same way, and you see its swing on the clock.</li>
-    <li>Saved players, each with their own Throw level (Beginner, Club, Pro) and history, and teams of one to six that pass one Playdate.</li>
-    <li>Two new drills, DOUBLES and THE WALL.</li>
-    <li>Fixes from the first play test: drilled kubbs settle instead of rolling on, and the target circle no longer locks onto kubbs, so you can aim off one for the wind.</li>
-  </ul>
-  <p>A match saved by 0.2.0 will not resume in this build.</p>
+  <p><strong>Finish your match before updating.</strong> You can’t resume a match started in 1.7.1. Your players, histories, finished games and drill records carry over.</p>
   <p><a class="button" href="${game.build.url}" download>${esc(game.build.file)} (${esc(game.build.size)})${ARROW_DOWN}</a></p>
   <ol>
     <li>Download the file above and keep it zipped.</li>
@@ -325,9 +279,9 @@ function throwingWood({ tinylytics }) {
 
 <section class="frame" aria-labelledby="screens">
   <h2 class="display" id="screens">Screens</h2>
-  <p class="section-note">Captured from the game in the Playdate Simulator on November 13, 2026, at twice the Playdate’s size, before the timed throw: the bar and the aim look different in this build.</p>
+  <p class="section-note">Captured in the Playdate Simulator from build ${esc(game.build.version)} at twice the Playdate’s size.</p>
   <div class="shots">
-${SCREENS.map((s) => screen({ ...s, src: `/throwing-wood/screens/${s.file}.png`, kind: "screen" })).join("\n")}
+${SCREENS.map((s) => screen({ ...s, src: `/throwing-wood/screens/${game.build.version}/${s.file}.png`, kind: "screen" })).join("\n")}
   </div>
 </section>
 

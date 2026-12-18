@@ -11,6 +11,7 @@ export const mime = {
   ".png": "image/png",
   ".gif": "image/gif",
   ".mp4": "video/mp4",
+  ".zip": "application/zip",
   ".woff2": "font/woff2",
 };
 
