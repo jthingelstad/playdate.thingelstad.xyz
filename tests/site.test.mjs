@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { ORIGIN } from "../src/site.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -49,21 +51,39 @@ test("copy promises no release, price, Catalog listing or unbuilt feature", () =
     assert.doesNotMatch(text, word);
   assert.match(text, /no release date/);
   // A build to try is a test build, never a release (Jamie, 2026-11-14:
-  // friends sideload it from files.thingelstad.com).
+  // friends sideload it).
   assert.match(text, /test build/);
   for (const game of games) assert.notEqual(game.status, "Released");
 });
 
-test("a test build links its zipped .pdx on files.thingelstad.com", () => {
+test("a test build links the verified sideload archive shipped with the site", () => {
   for (const game of games.filter((g) => g.build)) {
     const { url, file, version } = game.build;
-    assert.match(url, /^https:\/\/files\.thingelstad\.com\/.+\.pdx\.zip$/);
-    assert.ok(url.endsWith(`/${file}`), url);
-    assert.ok(file.includes(version), file);
+    const key = `${game.slug}/downloads/${file}`;
+    assert.equal(url, `${ORIGIN}/${key}`);
+    assert.ok(file.includes(version) && file.endsWith(".pdx.zip"));
+    const archive = prepareObject(key, readFileSync(`public/${key}`));
+    assert.equal(archive.ContentType, "application/zip");
+    assert.equal(archive.Metadata.sha256, game.build.sha256);
+    assert.equal(
+      game.build.size,
+      `${Math.round(archive.Body.length / 1024)} KB`,
+    );
     const page = PAGES.find((p) => p.path === `/${game.slug}/`);
     const html = page.render({ tinylytics: false });
     assert.ok(html.includes(`href="${url}"`), "the page links the build");
   }
+});
+
+test("Throwing Wood warns before the download and shows the build's reel", () => {
+  const { url, version } = games.find((g) => g.slug === "throwing-wood").build;
+  const html = PAGES.find((p) => p.path === "/throwing-wood/").render({
+    tinylytics: false,
+  });
+  const warning = html.indexOf("Finish your match before updating.");
+  assert.ok(warning >= 0 && warning < html.indexOf(url));
+  assert.match(html, /can’t resume a match started in 1\.7\.1/);
+  assert.ok(html.includes(`/reel/throwing-wood-${version}.mp4`));
 });
 
 test("the gameplay reel plays inline on phones, from this site", () => {
