@@ -55,6 +55,12 @@ is `TINYLYTICS_SITE` in `src/site.mjs`; while it is `null` no script is added.
   (A/AAAA aliases and certificate validation) in the `thingelstad.xyz` zone.
   Never edit those records in the console. Access logs go to
   `/playdate-xyz/web-access`, IP-free, kept 731 days.
+  The response headers policy sends a Content-Security-Policy (2026-12-24):
+  the site's own files, Tinylytics, the micro.blog avatar, and each inline
+  script by its hash. `npm run validate:site` fails when a built page carries
+  an inline script the policy does not name, an inline style or an inline
+  handler: add the hash it prints and run `npm run infra:apply` before the
+  page is merged, or the browser refuses the script.
 - `infra/delivery.json` (stack `playdate-xyz-delivery`): the GitHub OIDC role
   `main` deploys with.
 - Change infrastructure with `npm run infra:plan` then `npm run infra:apply`
