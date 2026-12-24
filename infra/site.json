@@ -195,6 +195,10 @@
           },
           "Comment": "Security headers for a static site that is never framed",
           "SecurityHeadersConfig": {
+            "ContentSecurityPolicy": {
+              "ContentSecurityPolicy": "default-src 'none'; script-src 'self' https://tinylytics.app 'sha256-nkHSdgCaINtyuJgpa97jhEVLB0D997FyV9oDNi83f84=' 'sha256-UujfH4C72qwOoXMrFWHP6xT9FxIMaylNIPzu61iI8+4='; style-src 'self'; img-src 'self' data: https://avatars.micro.blog; font-src 'self'; media-src 'self'; connect-src 'self' https://tinylytics.app; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+              "Override": true
+            },
             "ContentTypeOptions": {
               "Override": true
             },

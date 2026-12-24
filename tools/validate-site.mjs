@@ -1,5 +1,6 @@
 // Checks the built site (dist/) after npm run build.
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { mime } from "./delivery-plan.mjs";
@@ -20,6 +21,30 @@ const keys = new Set(files.map((f) => path.relative("dist", f)));
 for (const file of files)
   assert.ok(mime[path.extname(file)], `No MIME type for ${file}`);
 const read = (name) => fs.readFile(path.join("dist", name), "utf8");
+
+// The Content-Security-Policy the distribution sends (infra/site.json) names
+// each inline script by its hash, so a script that changes must change there
+// too, through npm run infra:apply, before it is published. Styles are files:
+// a style attribute or a <style> element would be refused.
+const policy = JSON.parse(await fs.readFile("infra/site.json", "utf8"))
+  .Resources.Headers.Properties.ResponseHeadersPolicyConfig
+  .SecurityHeadersConfig.ContentSecurityPolicy.ContentSecurityPolicy;
+for (const file of files.filter((f) => f.endsWith(".html"))) {
+  const html = await fs.readFile(file, "utf8");
+  for (const [, attrs, body] of html.matchAll(
+    /<script\b([^>]*)>(.*?)<\/script>/gs,
+  )) {
+    if (/\bsrc=/.test(attrs)) continue;
+    const hash = createHash("sha256").update(body).digest("base64");
+    assert.ok(
+      policy.includes(`'sha256-${hash}'`),
+      `${file}: an inline script the Content-Security-Policy does not name. ` +
+        `Add 'sha256-${hash}' to script-src in infra/site.json and apply it first.`,
+    );
+  }
+  assert.doesNotMatch(html, /<style\b|\sstyle="/, `${file}: an inline style`);
+  assert.doesNotMatch(html, /<[^>]+\son[a-z]+="/, `${file}: an inline handler`);
+}
 
 // Analytics only in the deploy build, and only once a site id is set.
 const analytics = process.env.PLAYDATE_TINYLYTICS === "true" && TINYLYTICS_SITE;
