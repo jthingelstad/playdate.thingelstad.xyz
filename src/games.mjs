@@ -3,7 +3,7 @@
 // page in src/pages.mjs and its images under public/<slug>/.
 //
 // Say only what is true of the build today: no release date, price, Catalog
-// listing or feature that is not built (tests/honesty.test.mjs holds this).
+// listing or feature that is not built (tests/site.test.mjs holds this).
 
 export const games = [
   {
