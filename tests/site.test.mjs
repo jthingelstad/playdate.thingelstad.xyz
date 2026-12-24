@@ -104,3 +104,27 @@ test("the gameplay reel plays inline on phones, from this site", () => {
   // The reel sits above the download.
   assert.ok(html.indexOf("<video") < html.indexOf(" download>"));
 });
+
+test("the edge function's redirect stays on this site", () => {
+  const template = JSON.parse(readFileSync("infra/site.json", "utf8"));
+  const handler = new Function(
+    `${template.Resources.ViewerRequestFunction.Properties.FunctionCode}; return handler;`,
+  )();
+  const ask = (uri, querystring = {}) =>
+    handler({ request: { uri, querystring } });
+  assert.equal(ask("/throwing-wood").headers.location.value, "/throwing-wood/");
+  assert.equal(
+    ask("/throwing-wood", { a: { value: "1" } }).headers.location.value,
+    "/throwing-wood/?a=1",
+  );
+  // "//host/x" and "/\host/x" in a Location header send a browser to host.
+  assert.equal(
+    ask("//example.com/x").headers.location.value,
+    "/example.com/x/",
+  );
+  assert.equal(
+    ask("/\\example.com/x").headers.location.value,
+    "/example.com/x/",
+  );
+  assert.equal(ask("/throwing-wood/").uri, "/throwing-wood/index.html");
+});
