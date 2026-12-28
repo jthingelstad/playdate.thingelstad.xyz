@@ -34,7 +34,8 @@ function device({ src, alt, caption }) {
 
 // The gameplay reel: 800 x 480 H.264 with no sound, its first frame as the
 // poster, and a 400 x 240 two-colour GIF for browsers without video.
-const REEL = "/throwing-wood/reel/throwing-wood-3.2.0";
+const REEL_VERSION = "3.2.0"; // the build it was captured from
+const REEL = `/throwing-wood/reel/throwing-wood-${REEL_VERSION}`;
 
 const SCREENS = [
   {
@@ -65,7 +66,7 @@ const SCREENS = [
   },
   {
     file: "drill",
-    alt: "A kubb in the air with a target circle beyond the king.",
+    alt: "A kubb in the air with a target circle to the right of the king.",
     caption: "Throw a fallen kubb back into play.",
   },
   {
@@ -74,8 +75,13 @@ const SCREENS = [
     caption: "The handoff shows what fell and what to throw next.",
   },
   {
+    file: "baseball",
+    alt: "Baseball Kubb in the bottom of the first. The Playdate leads 1 to 0, with six batons left to throw.",
+    caption: "Baseball Kubb: six batons or three strikes, then swap.",
+  },
+  {
     file: "winner",
-    alt: "Team B wins by toppling the king in eight turns with a 71% baton hit rate.",
+    alt: "Team B wins by toppling the king in six turns with a 79% baton hit rate.",
     caption: "The game saves the score sheet. Press A for a rematch.",
   },
 ];
@@ -193,7 +199,7 @@ function throwingWood({ tinylytics }) {
     <div class="shot__screen"><video src="${REEL}.mp4" poster="${REEL}-poster.png" width="800" height="480" autoplay muted loop playsinline controls preload="metadata" aria-label="Kubb: Throwing Wood in play, 21 seconds with no sound.">
       <img src="${REEL}.gif" alt="Kubb: Throwing Wood in play, a 21-second reel." width="800" height="480">
     </video></div>
-    <figcaption><span class="tag">Simulator capture</span> Test build ${esc(game.build.version)} in the Playdate Simulator. Team A takes the Playdate, throws two batons and passes it to Team B. 21 seconds, no sound.</figcaption>
+    <figcaption><span class="tag">Simulator capture</span> Test build ${esc(REEL_VERSION)} in the Playdate Simulator. Team A takes the Playdate, throws two batons and passes it to Team B. 21 seconds, no sound.</figcaption>
   </figure>
   <p><a class="button" href="#try">Try the test build${ARROW_DOWN}</a></p>
 </section>
@@ -262,12 +268,12 @@ function throwingWood({ tinylytics }) {
   <p>Version ${esc(game.build.version)} was built on ${longDate(game.build.date)}. This test build may still change or break.</p>
   <h3>New in ${esc(game.build.version)}</h3>
   <ul>
-    <li>The new Throwing Wood logo puts the crowned king and two kubbs on the title screen and launcher.</li>
-    <li>Easy slows the forward swing. Look for POWER ON when you wind the crank the right distance and ON TIME when you release on the mark.</li>
-    <li>In pass and play, the handoff shows who throws next and how many throws they have. You can also see how many are left when you resume a match.</li>
-    <li>When kubbs land close together, the Playdate keeps responding while it looks for room to stand them up.</li>
+    <li>Play Baseball Kubb against the Playdate, for 6 to 9 innings. Andy Terveer created Baseball Kubb.</li>
+    <li>Turn on Stacking, and kubbs that touch stand as one stack.</li>
+    <li>Throws run smoother, with no long pause at the end.</li>
+    <li>A dot shows where your drilled kubb will land.</li>
   </ul>
-  <p><strong>Finish your match before updating.</strong> You can’t resume a match started in 1.7.1. Your players, histories, finished games and drill records carry over.</p>
+  <p><strong>Finish your match before updating.</strong> You can’t resume a match started in 3.2.0. Your players, histories, finished games and drill records carry over.</p>
   <p><a class="button" href="${game.build.url}" download>${esc(game.build.file)} (${esc(game.build.size)})${ARROW_DOWN}</a></p>
   <ol>
     <li>Download the file above and keep it zipped.</li>

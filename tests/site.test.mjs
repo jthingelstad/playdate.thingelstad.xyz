@@ -76,14 +76,14 @@ test("a test build links the verified sideload archive shipped with the site", (
 });
 
 test("Throwing Wood warns before the download and shows the build's reel", () => {
-  const { url, version } = games.find((g) => g.slug === "throwing-wood").build;
+  const { url } = games.find((g) => g.slug === "throwing-wood").build;
   const html = PAGES.find((p) => p.path === "/throwing-wood/").render({
     tinylytics: false,
   });
   const warning = html.indexOf("Finish your match before updating.");
   assert.ok(warning >= 0 && warning < html.indexOf(url));
-  assert.match(html, /can’t resume a match started in 1\.7\.1/);
-  assert.ok(html.includes(`/reel/throwing-wood-${version}.mp4`));
+  assert.match(html, /can’t resume a match started in 3\.2\.0/);
+  assert.ok(html.includes("/reel/throwing-wood-3.2.0.mp4"));
 });
 
 test("the gameplay reel plays inline on phones, from this site", () => {
