@@ -24,13 +24,13 @@ export const games = [
     // A test build for friends to sideload: not a release. Built with
     // `make release` in the game's repository and published with the site under downloads/.
     build: {
-      version: "3.2.0",
-      date: "2026-12-17",
-      url: "https://playdate.thingelstad.xyz/throwing-wood/downloads/ThrowingWood-3.2.0.pdx.zip",
-      file: "ThrowingWood-3.2.0.pdx.zip",
-      size: "999 KB",
+      version: "4.0.0",
+      date: "2026-12-28",
+      url: "https://playdate.thingelstad.xyz/throwing-wood/downloads/ThrowingWood-4.0.0.pdx.zip",
+      file: "ThrowingWood-4.0.0.pdx.zip",
+      size: "1286 KB",
       sha256:
-        "f463aca08e6f4d1ae7619385b47eefe96e710a8cd65cd1f42a572a2b3f482792",
+        "844e430692a5d1a94f407858ea90284555dcd0829bda1c08dd15ca16b605f713",
     },
   },
 ];
