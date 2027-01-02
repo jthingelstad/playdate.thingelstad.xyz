@@ -146,14 +146,14 @@ function home({ tinylytics }) {
     <div class="feature__text">
       <h2 class="display" id="featured-title"><a href="/${featured.slug}/">${esc(featured.title)}</a></h2>
       <p>${esc(featured.summary)}</p>
-      <p class="meta"><span class="dot" aria-hidden="true"></span>Started ${longDate(featured.started)}. Not released; a test build is on its page for friends to try.</p>
+      <p class="meta"><span class="dot" aria-hidden="true"></span>Started ${longDate(featured.started)}. It isn’t released. There’s a test build on its page for friends to try.</p>
       <p><a class="button" href="/${featured.slug}/">About the game${ARROW_RIGHT}</a></p>
     </div>
   </article>
 </section>
 <section class="frame facts" aria-label="About the Playdate games">
   <div class="facts__grid">
-    <div class="fact"><h3 class="label">The screen</h3><p>400 by 240 pixels, one bit. Everything on it is black or white; grey is a checker.</p></div>
+    <div class="fact"><h3 class="label">The screen</h3><p>400 by 240 pixels, and each one is black or white. Gray is a checkerboard of the two.</p></div>
     <div class="fact"><h3 class="label">The crank</h3><p>Wind the crank for power. Press to start the swing, then press again on the mark to throw.</p></div>
     <div class="fact"><h3 class="label">The build</h3><p>Lua and the Playdate SDK. Jamie plays each build on his own Playdate.</p></div>
   </div>
@@ -208,7 +208,7 @@ function throwingWood({ tinylytics }) {
 <section class="frame prose" aria-labelledby="what">
   <h2 class="display" id="what">What it is</h2>
   <p>Kubb is a lawn game played with wooden blocks. Each side throws batons at the other side’s kubbs, the kubbs knocked down are tossed back into play, and the side that clears every kubb and then topples the king wins.</p>
-  <p>Throwing Wood plays it on the Playdate’s 400 by 240 pixel black-and-white screen. The pitch is five meters by eight, drawn from behind the thrower. Batons, kubbs and the king are solid bodies in a physics simulation at their real sizes, so what falls is worked out, not chosen: a baton can tumble, skid, glance off a stake or knock one kubb into the next. A baton thrown side-on spins like a helicopter, and it does not count.</p>
+  <p>Throwing Wood plays it on the Playdate’s 400 by 240 pixel black-and-white screen. The pitch is five meters by eight, drawn from behind the thrower. Batons, kubbs and the king are their real sizes in a physics simulation, and that decides what falls. A baton can tumble, skid, glance off a stake or knock one kubb into the next. A baton thrown side-on spins like a helicopter, and it does not count.</p>
   <p>Play offline against the computer or pass one Playdate between two teams. Matches follow the U.S. National Kubb Championship rules with a 2-4-6 opening. Each finished match is written as a game file in <a href="${ref("https://thingelstad.xyz/things/planet-kubb-score/", "game")}">Planet Kubb Notation</a>.</p>
   <p>No Playdate? The same game plays in a browser at <a href="${ref("https://throwingwood.com/", "game")}">throwingwood.com</a>. It runs this game’s own rules and physics, in color, with the same timed throw on a touch screen, and friends can join one pitch from their own browsers by opening a link.</p>
 </section>
@@ -280,7 +280,7 @@ function throwingWood({ tinylytics }) {
     <li>Sign in at <a href="https://play.date/account/sideload/">play.date</a>, open your account’s Sideload page and upload it. Your Playdate must be registered to your account.</li>
     <li>On the Playdate, open the Game Library (Settings, then Games, on older system versions), refresh the list if it has not, and download Kubb: Throwing Wood.</li>
   </ol>
-  <p class="meta">A newer build goes the same way and replaces this one.</p>
+  <p class="meta">Install a newer build the same way. It replaces this one.</p>
 </section>
 
 <section class="frame" aria-labelledby="screens">
@@ -293,7 +293,7 @@ ${SCREENS.map((s) => screen({ ...s, src: `/throwing-wood/screens/${game.build.ve
 
 <section class="frame" aria-labelledby="look">
   <h2 class="display" id="look">The look: Woodcut</h2>
-  <p class="section-note">A design session on November 13, 2026 settled the look: three tones, hard shadows and a white pitch. White is wood still standing, grey is wood that is down, and black is outline, shadow and anything spent. These are design boards, not screenshots, and parts of them are not in the game yet.</p>
+  <p class="section-note">A design session on November 13, 2026 settled the look: three tones, hard shadows and a white pitch. White is wood still standing, gray is wood that’s down, and black is outlines, shadows and anything already used. These are design boards, not screenshots, and parts of them are not in the game yet.</p>
   <div class="shots">
 ${DESIGNS.map((s) => screen({ ...s, src: `/throwing-wood/design/${s.file}.png`, kind: "design" })).join("\n")}
   </div>

@@ -13,7 +13,7 @@ export const games = [
     status: "In development",
     started: "2026-11-13",
     summary:
-      "A game of Kubb for the Playdate, thrown with the crank. Batons, kubbs and the king are solid bodies in a physics simulation at real size, so what falls is worked out, not chosen.",
+      "A game of Kubb for the Playdate. You throw with the crank, and a physics simulation decides what falls.",
     card: {
       src: "/throwing-wood/card.png",
       width: 350,
